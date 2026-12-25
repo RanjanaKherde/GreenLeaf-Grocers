@@ -1,0 +1,890 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f8f2;
+    color: #333;
+    padding: 30px;
+}
+
+h1 {
+    color: #218838;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #218838;
+    margin-bottom: 15px;
+}
+
+ul {
+    background: white;
+    padding: 25px 45px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #cccccc;
+}
+
+li {
+    margin: 12px 0;
+}
+
+/* Navigation Bar */
+
+.navbar {
+    background-color: #218838;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.navbar ul li {
+    margin: 0;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar ul li a:hover {
+    color: #d4edda;
+}
+
+/* Login Page Design */
+
+.login-container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #cccccc;
+    text-align: center;
+}
+
+.login-container h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.login-container h2 {
+    color: #218838;
+    margin-bottom: 25px;
+}
+
+.login-container form {
+    text-align: left;
+}
+
+.login-container label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #218838;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.login-container button:hover {
+    background-color: #176b2c;
+}
+
+/* Dashboard Design */
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.dashboard-container .card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #cccccc;
+    text-align: center;
+    border-top: 5px solid #218838;
+}
+
+.dashboard-container .card h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.dashboard-container .card h2 {
+    font-size: 28px;
+    color: #218838;
+    margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Reports Page Styling */
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.container h1 {
+    text-align: center;
+    color: #218838;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    text-align: center;
+    color: #218838;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background: #218838;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+/* Professional Dashboard Graph Layout */
+
+.dashboard-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.dashboard-container .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-container .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Make Analytics Graphs Wider */
+.dashboard-container .card:nth-child(n+7) {
+    grid-column: span 2;
+}
+
+.dashboard-container .card:nth-child(n+7) canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-container .card:nth-child(n+7) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-container .card:nth-child(n+7) {
+        grid-column: span 1;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Professional Products Page Design */
+
+.products-page {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.products-page > p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.products-page .card {
+    padding: 25px;
+    border-top: 4px solid #218838;
+    transition: 0.3s ease;
+}
+
+.products-page .card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+.product-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #218838;
+    box-shadow: 0 0 5px rgba(33,136,56,0.25);
+}
+
+.product-btn,
+.search-form button {
+    background: #218838;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.product-btn:hover,
+.search-form button:hover {
+    background: #176b2c;
+}
+
+.product-btn {
+    grid-column: span 2;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.products-page table {
+    min-width: 700px;
+}
+
+.products-page th {
+    background: #218838;
+    padding: 14px;
+}
+
+.products-page td {
+    padding: 13px;
+}
+
+.products-page tr:hover {
+    background: #e8f5e9;
+}
+
+.action-buttons {
+    white-space: nowrap;
+}
+
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.edit-btn {
+    background: #218838;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.edit-btn:hover {
+    background: #176b2c;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+@media (max-width: 600px) {
+    .product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .product-btn {
+        grid-column: span 1;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
+
+/* Professional Billing Page Design */
+
+.billing-page {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.billing-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.billing-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+.billing-card {
+    padding: 25px;
+    border-top: 4px solid #218838;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.billing-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.billing-form label {
+    font-weight: bold;
+    color: #333;
+}
+
+.billing-form select,
+.billing-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.billing-form button,
+.generate-bill-btn {
+    background: #218838;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.billing-form button:hover,
+.generate-bill-btn:hover {
+    background: #176b2c;
+}
+
+.cart-items {
+    margin-top: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item p {
+    color: #666;
+    margin-top: 6px;
+}
+
+.empty-cart {
+    padding: 25px 0;
+    color: #777;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 22px 0;
+    padding: 15px;
+    background: #e8f5e9;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.cart-total strong {
+    color: #218838;
+}
+
+.generate-bill-btn {
+    width: 100%;
+    font-size: 16px;
+}
+
+.generate-bill-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .billing-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Professional Reports Page Design */
+
+.reports-page {
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.reports-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.export-section {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.export-btn {
+    display: inline-block;
+    background: #218838;
+    color: white;
+    padding: 13px 24px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.export-btn:hover {
+    background: #176b2c;
+    transform: translateY(-2px);
+}
+
+.report-card {
+    padding: 25px;
+    margin-bottom: 25px;
+    border-top: 4px solid #218838;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.report-card:hover {
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
+
+.report-card h2 {
+    color: #218838;
+    margin-bottom: 18px;
+}
+
+.report-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reports-page table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+.reports-page th {
+    background: #218838;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.reports-page td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+}
+
+.reports-page tr:hover {
+    background: #e8f5e9;
+}
+
+@media (max-width: 600px) {
+    .report-card {
+        padding: 15px;
+    }
+
+    .export-btn {
+        display: block;
+    }
+}
+
+/* GreenLeaf Grocers Home Page */
+
+.home-hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #e8f5e9, #ffffff);
+    min-height: 390px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-tag {
+    color: #218838;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    color: #222;
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.hero-content h1 span {
+    color: #218838;
+}
+
+.hero-content h2 {
+    font-size: 21px;
+    color: #444;
+}
+
+.hero-description {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 18px 0 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #218838;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #176b2c;
+    transform: translateY(-3px);
+}
+
+.hero-visual {
+    background: linear-gradient(145deg, #218838, #105c27);
+    color: white;
+    padding: 45px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.hero-icon {
+    font-size: 110px;
+    margin-bottom: 15px;
+}
+
+.hero-visual h2 {
+    color: white;
+}
+
+.home-features {
+    padding: 45px 6%;
+    text-align: center;
+}
+
+.home-features > h2 {
+    color: #218838;
+    font-size: 30px;
+}
+
+.home-features > p {
+    color: #666;
+    margin: 10px 0 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 12px;
+    border-top: 4px solid #218838;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.13);
+}
+
+.feature-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: #218838;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.home-footer {
+    background: #176b2c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.home-footer p {
+    margin: 5px;
+}
+
+@media (max-width: 800px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Edit Product Page */
+
+.edit-product-page {
+    max-width: 650px;
+    margin: 35px auto;
+}
+
+.edit-product-card {
+    padding: 30px;
+    border-top: 4px solid #218838;
+    border-radius: 10px;
+}
+
+.edit-product-card h1 {
+    color: #218838;
+    text-align: center;
+}
+
+.edit-product-card p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.edit-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edit-product-form label {
+    font-weight: bold;
+}
+
+.edit-product-form input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    width: 100%;
+}
+
+.edit-product-form button {
+    background: #218838;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-edit-btn {
+    text-align: center;
+    color: #555;
+    text-decoration: none;
+    padding: 10px;
+}
+
+.edit-product-form label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 5px;
+}
+
+.edit-product-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.edit-product-form button,
+.cancel-edit-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}

@@ -1,0 +1,104 @@
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<nav class="navbar">
+    <div class="logo">🌱 GreenLeaf Grocers</div>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/billing">Billing</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container billing-page">
+
+    <h1>Sales Billing System</h1>
+    <p class="billing-subtitle">Create bills and manage customer purchases.</p>
+
+    <div class="dashboard-container billing-container">
+
+        <div class="card billing-card">
+            <h3>🛒 Create New Bill</h3>
+
+            <form method="POST" action="{{ url_for('billing') }}" class="billing-form">
+
+                <label>Select Product</label>
+                <select name="product_id" required>
+                    <option value="">Select Product</option>
+                    {% for product in products %}
+                    <option value="{{ product.product_id }}">
+                        {{ product.name }} - ₹{{ product.unit_price }}
+                        (Stock: {{ product.stock_qty }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Quantity</label>
+                <input type="number"
+                       name="quantity"
+                       min="1"
+                       placeholder="Enter Quantity"
+                       required>
+
+                <button type="submit">➕ Add to Cart</button>
+            </form>
+        </div>
+
+        <div class="card billing-card cart-card">
+            <h3>🧾 Shopping Cart</h3>
+
+            {% if cart_items %}
+                <div class="cart-items">
+                    {% for item in cart_items %}
+                    <div class="cart-item">
+                        <div>
+                            <strong>{{ item.name }}</strong>
+                            <p>Quantity: {{ item.quantity }} × ₹{{ item.price }}</p>
+                        </div>
+                        <strong>₹{{ "%.2f"|format(item.subtotal) }}</strong>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-cart">Your cart is empty. Add products to get started.</p>
+            {% endif %}
+
+            <div class="cart-total">
+                <span>Total Amount</span>
+                <strong>₹{{ "%.2f"|format(total_amount) }}</strong>
+            </div>
+
+            <form method="POST" action="{{ url_for('generate_bill') }}">
+                <button type="submit" class="generate-bill-btn"
+                        {% if not cart_items %}disabled{% endif %}>
+                    Generate Bill
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+```

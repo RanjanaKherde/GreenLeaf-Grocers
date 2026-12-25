@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 GreenLeaf Grocers</div>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container edit-product-page">
+
+    <div class="card edit-product-card">
+        <h1>✏️ Edit Product</h1>
+        <p>Update your grocery product information.</p>
+
+        <form method="POST" class="edit-product-form">
+
+            <label>Product Name</label>
+            <input type="text" name="name"
+                   value="{{ product.name }}" required>
+
+            <label>Category</label>
+            <input type="text" name="category"
+                   value="{{ product.category }}" required>
+
+            <label>Unit Price (₹)</label>
+            <input type="number" name="unit_price"
+                   step="0.01" min="0"
+                   value="{{ product.unit_price }}" required>
+
+            <label>Stock Quantity</label>
+            <input type="number" name="stock_qty" min="0"
+                   value="{{ product.stock_qty }}" required>
+
+            <label>Reorder Level</label>
+            <input type="number" name="reorder_level" min="0"
+                   value="{{ product.reorder_level }}" required>
+
+            <label>Expiry Date</label>
+            <input type="date" name="expiry_date"
+                   value="{{ product.expiry_date or '' }}">
+
+            <button type="submit">Update Product</button>
+
+            <a href="/products" class="cancel-edit-btn">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

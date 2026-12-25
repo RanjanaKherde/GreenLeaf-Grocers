@@ -1,0 +1,93 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLeaf Grocers - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 GreenLeaf Grocers</div>
+
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/billing">Billing</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="home-hero">
+    <div class="hero-content">
+        <p class="hero-tag">🌿 SMART GROCERY MANAGEMENT SYSTEM</p>
+
+        <h1>
+            Welcome to <br>
+            <span>GreenLeaf Grocers!</span>
+        </h1>
+
+        <h2>Inventory & Sales Management System</h2>
+
+        <p class="hero-description">
+            Manage products, track sales, control inventory
+            and grow your grocery business with ease and efficiency.
+        </p>
+
+        <a href="/dashboard" class="hero-btn">
+            Go to Dashboard →
+        </a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-icon">🛒</div>
+        <h2>Freshness You Can Trust!</h2>
+        <p>Fresh Products • Smart Billing • Easy Management</p>
+    </div>
+</div>
+
+<div class="home-features">
+    <h2>Our Features</h2>
+    <p>Everything you need to manage your grocery store.</p>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Product Management</h3>
+            <p>Add, update, search and manage grocery products.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🧾</div>
+            <h3>Sales & Billing</h3>
+            <p>Create customer bills and manage shopping carts easily.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Sales Analytics</h3>
+            <p>View daily sales, monthly revenue and top products.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <h3>Low Stock Alerts</h3>
+            <p>Identify products that need to be restocked.</p>
+        </div>
+
+    </div>
+</div>
+
+<footer class="home-footer">
+    <p>🌱 GreenLeaf Grocers | Smart Grocery Store Management System</p>
+    <p>Healthy Choices, Better Business!</p>
+</footer>
+
+</body>
+</html>

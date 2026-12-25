@@ -1,0 +1,125 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 GreenLeaf Grocers</div>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/billing">Billing</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container products-page">
+
+    <h1>📦 Product Management</h1>
+    <p>Manage your grocery products, prices and stock.</p>
+
+    <div class="card product-form-card">
+        <h2>➕ Add New Product</h2>
+
+        <form method="POST" action="/products/add" class="product-form">
+
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" name="name" placeholder="Enter product name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" placeholder="Enter category" required>
+            </div>
+
+            <div class="form-group">
+                <label>Unit Price (₹)</label>
+                <input type="number" name="unit_price" step="0.01" min="0" placeholder="Enter price" required>
+            </div>
+
+            <div class="form-group">
+                <label>Stock Quantity</label>
+                <input type="number" name="stock_qty" min="0" placeholder="Enter stock" required>
+            </div>
+
+            <div class="form-group">
+                <label>Reorder Level</label>
+                <input type="number" name="reorder_level" min="0" value="10" required>
+            </div>
+
+            <div class="form-group">
+                <label>Expiry Date</label>
+                <input type="date" name="expiry_date">
+            </div>
+
+            <button type="submit" class="product-btn">Add Product</button>
+
+        </form>
+    </div>
+
+    <div class="card product-list-card">
+        <h2>📋 Product List</h2>
+
+        <form method="GET" action="/products" class="search-form">
+            <input type="text" name="search" placeholder="🔍 Search Product">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="table-responsive">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Expiry Date</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for product in products %}
+                <tr>
+                    <td>{{ product.product_id }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>₹{{ product.unit_price }}</td>
+                    <td>{{ product.stock_qty }}</td>
+                    <td>{{ product.expiry_date or 'N/A' }}</td>
+
+                    <td class="action-buttons">
+                        <a class="edit-btn" href="{{ url_for('edit_product', product_id=product.product_id) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_product', product_id=product.product_id) }}"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    class="delete-btn"
+                                    onclick="return confirm('Are you sure you want to delete this product?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

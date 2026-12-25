@@ -1,0 +1,191 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌱 GreenLeaf Grocers</div>
+    <ul>
+        <li><a href="/home">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/products">Products</a></li>
+        <li><a href="/billing">Billing</a></li>
+        <li><a href="/reports">Reports</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<h1>Welcome, {{ username }}!</h1>
+<h2>{{ role|capitalize }} Dashboard</h2>
+
+<div class="dashboard-container">
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <h2>{{ total_products }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Revenue</h3>
+        <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>{{ total_sales }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Low Stock Products</h3>
+        <h2>{{ low_stock_count }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>⚠️ Low Stock Alerts</h3>
+
+        {% if low_stock_products %}
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Available Stock</th>
+                <th>Reorder Level</th>
+            </tr>
+
+            {% for product in low_stock_products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.stock_qty }}</td>
+                <td>{{ product.reorder_level }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>All products have sufficient stock!</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>⏰ Product Expiry Alerts</h3>
+
+        {% if expiry_products %}
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Expiry Date</th>
+            </tr>
+
+            {% for product in expiry_products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.expiry_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No products expiring in the next 7 days!</p>
+        {% endif %}
+    </div>
+
+    <!-- Daily Sales Chart -->
+    <div class="card">
+        <h3>📈 Daily Sales Analytics</h3>
+        <div style="height:280px;">
+            <canvas id="dailySalesChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Monthly Revenue Chart -->
+    <div class="card">
+        <h3>📊 Monthly Revenue</h3>
+        <div style="height:280px;">
+            <canvas id="monthlyRevenueChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Selling Products Chart -->
+    <div class="card">
+        <h3>🏆 Top Selling Products</h3>
+        <div style="height:280px;">
+            <canvas id="topProductsChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Daily Sales Data
+    const dailyLabels = {{ daily_chart | map(attribute='sale_date') | list | tojson }};
+    const dailyValues = {{ daily_chart | map(attribute='revenue') | list | tojson }};
+
+    new Chart(document.getElementById('dailySalesChart'), {
+        type: 'line',
+        data: {
+            labels: dailyLabels,
+            datasets: [{
+                label: 'Daily Revenue (₹)',
+                data: dailyValues,
+                borderColor: '#218838',
+                backgroundColor: 'rgba(33, 136, 56, 0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // Monthly Revenue Data
+    const monthlyLabels = {{ monthly_chart | map(attribute='month') | list | tojson }};
+    const monthlyValues = {{ monthly_chart | map(attribute='revenue') | list | tojson }};
+
+    new Chart(document.getElementById('monthlyRevenueChart'), {
+        type: 'bar',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Monthly Revenue (₹)',
+                data: monthlyValues,
+                backgroundColor: '#218838'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+    // Top Selling Products Data
+    const productLabels = {{ top_chart | map(attribute='name') | list | tojson }};
+    const productValues = {{ top_chart | map(attribute='total_quantity') | list | tojson }};
+
+    new Chart(document.getElementById('topProductsChart'), {
+        type: 'bar',
+        data: {
+            labels: productLabels,
+            datasets: [{
+                label: 'Quantity Sold',
+                data: productValues,
+                backgroundColor: '#e0a800'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y'
+        }
+    });
+</script>
+
+</body>
+</html>
+
