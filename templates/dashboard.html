@@ -17,6 +17,7 @@
         <li><a href="/home">Home</a></li>
         <li><a href="/dashboard">Dashboard</a></li>
         <li><a href="/products">Products</a></li>
+        <li><a href="{{ url_for('suppliers') }}">Suppliers</a></li>
         <li><a href="/billing">Billing</a></li>
         <li><a href="/reports">Reports</a></li>
         <li><a href="/logout">Logout</a></li>
@@ -42,7 +43,19 @@
         <h3>Total Sales</h3>
         <h2>{{ total_sales }}</h2>
     </div>
-
+        <div class="card">
+        <h3>💰 Average Bill Value</h3>
+        <h2>₹{{ "%.2f"|format(average_bill_value) }}</h2>
+    </div>
+    <div class="card">
+    <h3>📦 Stock Turnover</h3>
+    <h2>{{ "%.2f"|format(stock_turnover) }}</h2>
+</div>
+<div class="card">
+    <h3>🏆 Top Category Share</h3>
+    <h2>{{ top_category_name }}</h2>
+    <p>{{ "%.2f"|format(top_category_share) }}% of Total Revenue</p>
+</div>
     <div class="card">
         <h3>Low Stock Products</h3>
         <h2>{{ low_stock_count }}</h2>
@@ -110,13 +123,21 @@
         </div>
     </div>
 
-    <!-- Top Selling Products Chart -->
-    <div class="card">
-        <h3>🏆 Top Selling Products</h3>
-        <div style="height:280px;">
-            <canvas id="topProductsChart"></canvas>
-        </div>
+   <!-- Top Selling Products Chart -->
+<div class="card">
+    <h3>🏆 Top Selling Products</h3>
+
+    <label for="chartType">Select Chart Data:</label>
+
+    <select id="chartType" onchange="updateTopChart()">
+        <option value="quantity">Quantity Sold</option>
+        <option value="revenue">Revenue (₹)</option>
+    </select>
+
+    <div style="height:280px;">
+        <canvas id="topProductsChart"></canvas>
     </div>
+</div>
 
 </div>
 
@@ -164,17 +185,44 @@
         }
     });
 
-    // Top Selling Products Data
-    const productLabels = {{ top_chart | map(attribute='name') | list | tojson }};
-    const productValues = {{ top_chart | map(attribute='total_quantity') | list | tojson }};
+   // Top Selling Products Data
+const productLabels = {{ top_chart | map(attribute='name') | list | tojson }};
+const quantityValues = {{ top_chart | map(attribute='total_quantity') | list | tojson }};
+const revenueValues = {{ top_chart | map(attribute='revenue') | list | tojson }};
 
-    new Chart(document.getElementById('topProductsChart'), {
+let topProductsChart;
+
+function updateTopChart() {
+    const chartType = document.getElementById('chartType').value;
+
+    const selectedValues = chartType === 'revenue' ? revenueValues : quantityValues;
+    const label = chartType === 'revenue' ? 'Revenue (₹)' : 'Quantity Sold';
+
+    // Sort products based on selected data
+    const sortedProducts = productLabels.map((name, index) => ({
+        name: name,
+        value: selectedValues[index]
+    }));
+
+    sortedProducts.sort((a, b) => b.value - a.value);
+
+    // Get Top 5 Products
+    const topFiveProducts = sortedProducts.slice(0, 5);
+
+    const labels = topFiveProducts.map(product => product.name);
+    const values = topFiveProducts.map(product => product.value);
+
+    if (topProductsChart) {
+        topProductsChart.destroy();
+    }
+
+    topProductsChart = new Chart(document.getElementById('topProductsChart'), {
         type: 'bar',
         data: {
-            labels: productLabels,
+            labels: labels,
             datasets: [{
-                label: 'Quantity Sold',
-                data: productValues,
+                label: label,
+                data: values,
                 backgroundColor: '#e0a800'
             }]
         },
@@ -184,6 +232,9 @@
             indexAxis: 'y'
         }
     });
+}
+
+updateTopChart();
 </script>
 
 </body>

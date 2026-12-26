@@ -1,0 +1,134 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill - GreenLeaf Grocers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            padding: 30px;
+        }
+
+        .bill-container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+        }
+
+        h1, h3, p {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .total {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bill-container">
+
+    <h1>🌱 GreenLeaf Grocers</h1>
+    <h3>Customer Sales Bill</h3>
+
+    <p><strong>Bill ID:</strong> {{ sale.sale_id }}</p>
+    <p><strong>Date:</strong> {{ sale.sale_date }}</p>
+    <p><strong>Time:</strong> {{ sale.sale_time }}</p>
+    <p><strong>Cashier:</strong> {{ sale.username or "N/A" }}</p>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+        </tr>
+
+        {% for item in bill_items %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ "%.2f"|format(item.price) }}</td>
+            <td>₹{{ "%.2f"|format(item.subtotal) }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total">
+
+    <p>
+        Subtotal:
+        ₹{{ "%.2f"|format(sale.total_amount + sale.discount_amount) }}
+    </p>
+
+    <p>
+        Discount ({{ sale.discount_percent }}%):
+        -₹{{ "%.2f"|format(sale.discount_amount) }}
+    </p>
+
+    <p>
+        <strong>
+            Final Amount:
+            ₹{{ "%.2f"|format(sale.total_amount) }}
+        </strong>
+    </p>
+
+</div>
+
+    <h3>Thank You! Visit Again.</h3>
+
+    <div class="buttons">
+        <button onclick="window.print()">Print Bill</button>
+        <button onclick="window.location.href='/billing'">Back to Billing</button>
+    </div>
+
+</div>
+
+</body>
+</html>
+```

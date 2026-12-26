@@ -1,0 +1,5 @@
+
+name,category,unit_price,stock_qty,reorder_level,expiry_date
+Almonds,Dry Fruits,650,20,5,2027-12-31
+Cashew Nuts,Dry Fruits,750,15,5,2027-11-30
+Green Tea,Beverages,120,30,10,2027-10-15

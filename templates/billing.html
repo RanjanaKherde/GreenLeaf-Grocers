@@ -84,9 +84,34 @@
             {% endif %}
 
             <div class="cart-total">
-                <span>Total Amount</span>
-                <strong>₹{{ "%.2f"|format(total_amount) }}</strong>
-            </div>
+    <span>Subtotal</span>
+    <strong>₹{{ "%.2f"|format(total_amount) }}</strong>
+</div>
+
+<form method="POST" action="{{ url_for('set_discount') }}">
+    <label>Discount (%)</label>
+
+    <select name="discount_percent">
+        {% for value in [0, 5, 10, 15, 20, 25, 30, 40, 50] %}
+        <option value="{{ value }}"
+            {% if discount_percent == value %}selected{% endif %}>
+            {{ value }}%
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Apply Discount</button>
+</form>
+
+<div class="cart-total">
+    <span>Discount Amount</span>
+    <strong>-₹{{ "%.2f"|format(discount_amount) }}</strong>
+</div>
+
+<div class="cart-total">
+    <span>Final Amount</span>
+    <strong>₹{{ "%.2f"|format(final_amount) }}</strong>
+</div>
 
             <form method="POST" action="{{ url_for('generate_bill') }}">
                 <button type="submit" class="generate-bill-btn"

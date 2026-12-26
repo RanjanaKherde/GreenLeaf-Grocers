@@ -59,7 +59,21 @@ def init_db():
             FOREIGN KEY (product_id) REFERENCES products(product_id)
         );
     """)
+    # Add discount columns if they do not exist
+    columns = [
+        row["name"]
+        for row in conn.execute("PRAGMA table_info(sales)").fetchall()
+    ]
 
+    if "discount_percent" not in columns:
+        conn.execute(
+            "ALTER TABLE sales ADD COLUMN discount_percent REAL NOT NULL DEFAULT 0"
+        )
+
+    if "discount_amount" not in columns:
+        conn.execute(
+            "ALTER TABLE sales ADD COLUMN discount_amount REAL NOT NULL DEFAULT 0"
+        )
     conn.commit()
     conn.close()
 

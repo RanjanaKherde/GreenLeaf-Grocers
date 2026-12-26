@@ -1,0 +1,48 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Supplier - GreenLeaf Grocers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>🌿 GreenLeaf Grocers</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('suppliers') }}">Suppliers</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>✏️ Edit Supplier</h1>
+
+    <div class="card">
+        <form method="POST">
+
+            <label>Supplier Name</label>
+            <input type="text" name="name"
+                   value="{{ supplier.name }}" required>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone"
+                   value="{{ supplier.phone or '' }}">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   value="{{ supplier.email or '' }}">
+
+            <button type="submit">Update Supplier</button>
+
+            <a href="{{ url_for('suppliers') }}">Cancel</a>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+```

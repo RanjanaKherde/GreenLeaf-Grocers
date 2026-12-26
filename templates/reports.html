@@ -27,6 +27,27 @@
     <p class="reports-subtitle">
         Track daily sales, monthly revenue and top selling products.
     </p>
+    <div class="card report-card">
+    <h2>📅 Filter Sales by Date</h2>
+
+    <form method="GET" action="{{ url_for('reports') }}">
+
+        <label>Start Date</label>
+        <input type="date"
+               name="start_date"
+               value="{{ start_date }}">
+
+        <label>End Date</label>
+        <input type="date"
+               name="end_date"
+               value="{{ end_date }}">
+
+        <button type="submit">Filter Reports</button>
+
+        <a href="{{ url_for('reports') }}">Reset Filter</a>
+
+    </form>
+</div>
 
     <div class="export-section">
         <a href="/export_reports" class="export-btn">
@@ -109,7 +130,58 @@
             </table>
         </div>
     </div>
+        <!-- Category Wise Sales -->
+    <div class="card report-card">
+        <h2>📦 Category-wise Sales</h2>
 
+        <div class="report-table-wrapper">
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Quantity Sold</th>
+                    <th>Total Revenue</th>
+                </tr>
+
+                {% for category in category_sales %}
+                <tr>
+                    <td>{{ category.category }}</td>
+                    <td>{{ category.total_quantity }}</td>
+                    <td>₹{{ "%.2f"|format(category.revenue) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No category sales found.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+<!-- Slow Moving Products -->
+<div class="card report-card">
+    <h2>🐢 Slow-Moving Products (Last 30 Days)</h2>
+
+    <div class="report-table-wrapper">
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Quantity Sold</th>
+            </tr>
+
+            {% for product in slow_products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.total_quantity }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No slow-moving products found.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
 </div>
 
 </body>

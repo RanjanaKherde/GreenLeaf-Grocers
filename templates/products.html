@@ -23,12 +23,45 @@
 </nav>
 
 <div class="container products-page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
 
     <h1>📦 Product Management</h1>
     <p>Manage your grocery products, prices and stock.</p>
 
     <div class="card product-form-card">
         <h2>➕ Add New Product</h2>
+
+    <div class="card product-form-card">
+        <h2>📥 Import Products from CSV</h2>
+
+        <form method="POST"
+              action="/products/import"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Select CSV File</label>
+                <input type="file"
+                       name="file"
+                       accept=".csv"
+                       required>
+            </div>
+
+            <button type="submit" class="product-btn">
+                Import CSV
+            </button>
+        </form>
+
+        <p>CSV columns: name, category, unit_price, stock_qty, reorder_level, expiry_date</p>
+    </div>
+
 
         <form method="POST" action="/products/add" class="product-form">
 
