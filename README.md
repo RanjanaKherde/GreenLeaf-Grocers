@@ -1,25 +1,35 @@
-# GreenLeaf Grocers
-### Inventory and Sales Management System
+# 🌱 GreenLeaf Grocers – Inventory & Sales Management System
+
+## 📌 Project Overview
 
 GreenLeaf Grocers is a web-based Inventory and Sales Management System developed using Python Flask and SQLite.
 
-## Features
+The system helps grocery store administrators and cashiers manage products, suppliers, inventory, billing, discounts and sales reports efficiently.
+
+## 🚀 Features
 
 - Admin and Cashier Login
 - Role-Based Access Control
-- Product Management (Add, Edit, Delete)
+- Product Management (Add, View, Edit, Delete)
 - Supplier Management
+- Inventory and Stock Management
 - Sales Billing System
-- Automatic Stock Management
-- Discount Calculation
-- Print Bills
-- Sales Reports
+- Multiple Products in a Single Bill
+- Discount Calculation (0%–50%)
+- Automatic Stock Deduction
+- Printable Customer Bills
+- Daily Sales Reports
+- Monthly Revenue Reports
+- Top Selling Products Analysis
+- Category-wise Sales Reports
+- Slow-Moving Products Reports
 - Date Range Filter
-- CSV Import and Export
-- Dashboard with Charts
-- Low Stock Alerts
+- CSV Product Import
+- CSV Sales Report Export
+- Dashboard with Charts and Analytics
+- Low Stock and Expiry Alerts
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 - Python
 - Flask
@@ -27,61 +37,130 @@ GreenLeaf Grocers is a web-based Inventory and Sales Management System developed
 - HTML
 - CSS
 - JavaScript
-- Chart.js
 - Bootstrap (if used)
+- Chart.js
+- Jinja2
+- Pytest
 
-## Installation and Setup
+## 📂 Project Structure
 
-1. Clone the repository:
+```text
+GreenLeaf_Grocers/
+│
+├── app.py
+├── database.py
+├── seed_data.py
+├── greenleaf.db
+├── requirements.txt
+├── sample_products.csv
+│
+├── templates/
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── products.html
+│   ├── billing.html
+│   ├── bill.html
+│   ├── reports.html
+│   ├── suppliers.html
+│   └── edit_supplier.html
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+└── tests/
+    └── test_app.py
+```
 
-   git clone https://github.com/RanjanaKherde/GreenLeaf-Grocers.git
+## ⚙️ Installation and Setup
 
-2. Open the project folder:
+### 1. Clone the Repository
 
-   cd GreenLeaf-Grocers
+```bash
+git clone https://github.com/RanjanaKherde/GreenLeaf-Grocers.git
+```
 
-3. Create a virtual environment:
+### 2. Open Project Folder
 
-   python -m venv .venv
+```bash
+cd GreenLeaf-Grocers
+```
 
-4. Activate the virtual environment:
+### 3. Create Virtual Environment
 
-   .venv\Scripts\activate
+```bash
+python -m venv .venv
+```
 
-5. Install dependencies:
+### 4. Activate Virtual Environment
 
-   pip install -r requirements.txt
+Windows PowerShell:
 
-6. Run the application:
+```bash
+.venv\Scripts\Activate
+```
 
-   python app.py
+### 5. Install Dependencies
 
-7. Open in browser:
+```bash
+pip install -r requirements.txt
+```
 
-   http://127.0.0.1:5000
+### 6. Run the Application
 
-## Default Login Credentials
+```bash
+python app.py
+```
 
-**Admin**
-- Username: admin
-- Password: admin123
+### 7. Open in Browser
 
-**Cashier**
-- Username: cashier
-- Password: cashier123
+```text
+http://127.0.0.1:5000
+```
 
-## Run Automated Tests
+## 🔐 Demo Login Credentials
 
+**Admin Login**
+
+- Username: `admin`
+- Password: `admin123`
+
+**Cashier Login**
+
+- Username: `cashier`
+- Password: `cashier123`
+
+*Note: These are development/demo credentials. Change them before production deployment.*
+
+## 🧪 Testing
+
+Run automated tests using:
+
+```bash
 python -m pytest tests/test_app.py -v
+```
 
-## Test Results
+**Latest Test Results:**
+- Total Tests: 12
+- Passed: 12
+- Failed: 0
 
-12 automated tests passed successfully.
+## 👩‍💻 Developer
 
-## Developer
+**Project Name:** GreenLeaf Grocers – Inventory & Sales Management System
 
-Developed as an Internship Project for Unified Mentor Pvt. Ltd.
+**Organization:** Unified Mentor Pvt. Ltd.
 
-## GitHub Repository
+**Project Type:** Internship Project
+
+## 🔗 GitHub Repository
 
 https://github.com/RanjanaKherde/GreenLeaf-Grocers
+
+---
+
+**GreenLeaf Grocers – Making Grocery Management Smarter! 🌱**
+
+## Live Demo
+Live Application:
+https://greenleaf-grocers-sx60.onrender.com
