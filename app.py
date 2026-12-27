@@ -2,13 +2,13 @@
 from flask import Flask, render_template, request, redirect, url_for, session, flash,Response
 from datetime import datetime
 import csv
+import os
 from io import StringIO
 from werkzeug.security import generate_password_hash, check_password_hash
 from database import get_db_connection, init_db
 
 app = Flask(__name__)
-app.secret_key = "greenleaf_secret_key_2026"
-
+app.secret_key = os.environ.get("SECRET_KEY", "greenleaf_secret_key_2026")
 
 def create_default_users():
     conn = get_db_connection()
@@ -29,6 +29,9 @@ def create_default_users():
     conn.commit()
     conn.close()
 
+
+init_db()
+create_default_users()
 
 @app.route("/")
 def index():
